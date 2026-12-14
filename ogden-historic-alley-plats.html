@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who owns Ogden's old alleys? What the plats say | Ogden City | Utah Hive Politics</title>
+<meta name="description" content="We pulled the County's own scan of 33 historic Ogden plats from 1888 to 2002. The wording on each plat sorts Ogden's alleys into three groups, and Ogden City's own alley page says which wording means public.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0E5E63;--teal-deep:#0A4549;--teal-soft:#d5ebeb;--gold:#F2B705;--gold-bg:#fff6d6;--ink:#0F1F3D;--ink-soft:#3d4a63;--page:#ffffff;--box:#eef6f6;--rule:#bfd9d9;--ok:#1d6b3a;--no:#9b1c1c;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:112.5%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;line-height:1.6;overflow-wrap:break-word}
+a{color:var(--teal)}
+img{max-width:100%}
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;letter-spacing:.02em;display:block;margin-top:2px}
+.hb-line-top{display:block;font-family:Georgia,serif;color:#e8d9b5;font-size:13px;margin-top:4px}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px}
+.hb-foot .hb-name{font-size:14px}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none}
+.hb-btn2{background:transparent;color:#d4af37}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+@media(max-width:600px){.hb-bar{padding:8px 16px}.hb-bar img{width:38px;height:38px}.hb-name{font-size:13px}.hb-sub{font-size:11.5px}}
+.oc-top{background:var(--teal-deep);color:#cfe6e6;font:600 13px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.oc-top .in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.oc-top a{color:#fff;text-decoration:none}
+.case-header{background:var(--teal);color:#fff;padding:34px 20px 30px;border-bottom:6px solid var(--gold)}
+.case-wrap{max-width:960px;margin:0 auto}
+.case-eyebrow{font:700 13px Arial,sans-serif;letter-spacing:.14em;color:var(--gold);margin:0 0 10px}
+.case-title{font-size:2.1rem;line-height:1.15;margin:0 0 14px}
+.case-title em{font-style:normal;color:var(--gold)}
+.case-sub{font-size:1.08rem;margin:0 0 16px;color:#e6f2f2;max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.meta-pill{font:600 14px Arial,sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px}
+.pub-date{font:600 14px Arial,sans-serif;color:#cfe6e6;margin:0}
+main{max-width:960px;margin:0 auto;padding:26px 20px 10px}
+section{margin:0 0 38px}
+h2.sh{font-size:1.55rem;margin:0 0 16px;border-bottom:3px solid var(--teal);padding-bottom:8px;color:var(--teal-deep)}
+h3{font-size:1.2rem;color:var(--teal-deep);margin:22px 0 8px}
+.ww{border:3px solid var(--teal);border-radius:10px;overflow:hidden;margin:0 0 28px}
+.ww-h{background:var(--teal);color:#fff;padding:12px 18px}
+.ww-lbl{font:700 12.5px Arial,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.ww-h .pl{font-size:1.15rem;font-weight:700;margin-top:2px}
+.ww ul{list-style:none;margin:0;padding:6px 18px 12px}
+.ww li{padding:7px 0;border-bottom:1px solid #e1eeee}
+.ww li:last-child{border-bottom:0}
+.ww li b{color:var(--teal-deep)}
+.plain{background:var(--gold-bg);border:2px dashed #c99700;padding:16px 20px;margin:0 0 28px}
+.plain h2{font-size:1.25rem;margin:0 0 8px;color:var(--ink)}
+.short{background:var(--box);border:1px solid var(--rule);border-left:7px solid var(--gold);padding:18px 22px;margin:0 0 28px}
+.short h2{font-size:1.25rem;margin:0 0 10px;color:var(--teal-deep)}
+.short ul{margin:0;padding-left:22px}.short li{margin-bottom:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.toc a{font:15px Arial,sans-serif;padding:8px 13px;border:1px solid var(--rule);background:var(--box);color:var(--ink);text-decoration:none;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 18px}
+.stat{background:var(--teal);color:#fff;padding:16px;border-radius:8px;text-align:center}
+.stat b{display:block;font:700 1.9rem Arial,sans-serif;color:var(--gold)}
+.stat span{font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:1rem;margin:10px 0 6px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff;font:700 14px Arial,sans-serif;letter-spacing:.04em}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--teal)}
+.tw{overflow-x:auto}
+.note{font:14px Arial,sans-serif;color:var(--ink-soft)}
+.quote{border-left:6px solid var(--gold);background:var(--box);padding:12px 16px;margin:12px 0}
+.quote b{display:block;color:var(--teal-deep);font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:4px}
+.mermaidbox{background:#fff;border:2px solid var(--rule);border-radius:6px;padding:12px;margin:14px 0}
+pre.mermaid{margin:0;font-size:20px;text-align:center}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.slides figure{margin:0;background:var(--box);border:1px solid var(--rule);padding:8px}
+.slides figcaption{font:14px Arial,sans-serif;color:var(--ink-soft);margin-top:6px}
+#map{height:380px;border:2px solid var(--teal);border-radius:6px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.person{border:1px solid var(--rule);border-top:6px solid var(--teal);padding:12px 14px;background:#fff}
+.person b{display:block;font-size:1.05rem}
+.person span{display:block;font:13px Arial,sans-serif;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin:2px 0 6px}
+.ask li{margin-bottom:10px}
+.ask b{color:var(--teal-deep)}
+.unk{background:#fff;border:2px solid var(--rule);padding:14px 18px}
+.unk li{margin-bottom:8px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.flip{text-align:left;background:var(--box);border:1px solid var(--rule);border-top:5px solid var(--teal);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);min-height:96px}
+.flip .ft{font-weight:bold;font-size:1.05rem}
+.flip .fh{font:13px Arial,sans-serif;color:var(--ink-soft);margin-top:6px}
+.flip .fd{display:none;margin-top:8px;font-size:.98rem}
+.flip[aria-expanded="true"] .fd{display:block}
+.flip[aria-expanded="true"] .fh{display:none}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--teal)}
+.tl li{padding:8px 0 8px 18px;position:relative}
+.tl li:before{content:"";position:absolute;left:-10px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--teal)}
+.tl b{display:block;color:var(--teal-deep);font-family:Arial,sans-serif}
+.tl li.og:before{background:var(--teal)}
+.counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.counter div{background:var(--teal);color:#fff;padding:14px;text-align:center;border-radius:6px}
+.counter .n{font:700 1.8rem Arial,sans-serif;color:var(--gold)}
+.counter .l{font-size:.88rem}
+.connect ul{list-style:none;margin:0;padding:0}
+.connect li{border:1px solid var(--rule);border-left:6px solid var(--gold);padding:10px 14px;margin:0 0 10px}
+.connect li a{font-weight:700}
+.connect li span{display:block;color:var(--ink-soft);font-size:.95rem}
+.sources details{border:1px solid var(--rule);background:var(--box);padding:12px 16px}
+.sources summary{cursor:pointer;font:700 16px Arial,sans-serif;color:var(--teal-deep)}
+.sources li{margin:8px 0;font-size:.98rem}
+.bars{margin:12px 0}
+.bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-family:Arial,sans-serif;font-size:15px}
+.bar .t{background:#e6efef;height:26px;border-radius:4px;overflow:hidden}
+.bar .f{background:var(--teal);height:100%}
+.bar .f.g{background:var(--gold)}
+.bar .v{text-align:right;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cards a{display:block;background:var(--box);border:1px solid var(--rule);border-top:6px solid var(--teal);padding:16px 18px;text-decoration:none;color:var(--ink);border-radius:4px}
+.cards a b{display:block;font-size:1.15rem;color:var(--teal-deep);margin-bottom:6px}
+.cards a span{display:block;font-size:.97rem;color:var(--ink-soft)}
+.cards a i{display:block;font:13px Arial,sans-serif;color:var(--teal);margin-top:8px;font-style:normal}
+@media(max-width:600px){html{font-size:106%}.case-title{font-size:1.6rem}.bar{grid-template-columns:70px 1fr 96px;font-size:13.5px}th,td{padding:7px 6px;font-size:.92rem}pre.mermaid{font-size:16px}}
+</style>
+<style>.tag{display:inline-block;color:#fff;font:700 13px Arial,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0 18px}.grp{border:3px solid var(--rule);border-radius:10px;padding:14px 16px;background:#fff}.grp h3{margin:0 0 6px}.grp .q{background:var(--box);padding:8px 10px;font-style:italic;margin:8px 0}.legend{display:flex;flex-wrap:wrap;gap:14px;font:15px Arial,sans-serif;margin:8px 0}.legend span i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}.kid{background:#EAF6F6;border:3px solid #0E5E63;border-radius:14px;padding:16px 22px;margin:0 0 28px}.kid h2{margin:0 0 8px;color:#0E5E63;font-size:1.3rem}.kid ul{margin:0;padding-left:22px}.kid li{margin:0 0 8px;font-size:1.12rem;line-height:1.5}.unk{background:var(--box);border-left:6px solid var(--teal);padding:10px 18px}ol.ask li{margin-bottom:10px}</style>
+</head>
+<body>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="uhp-badge.png" alt="Utah Hive Politics logo"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="oc-top"><div class="in"><span><a href="index.html">← All Ogden City pages</a> &nbsp;·&nbsp; <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library ↗</a></span><span>Ogden City · Records</span></div></div>
+<header class="case-header"><div class="case-wrap"><p class="case-eyebrow">CASE FILE · OGDEN'S HISTORIC ALLEYS · OC 013</p><h1 class="case-title">Who owns Ogden's old alleys? <em>The plats say different things.</em></h1><p class="case-sub">We pulled the Weber County Recorder's own scan of 33 Ogden plats, from 1888 to 2002. The words on each plat put its alleys in one of three groups. Ogden City's alley page says which words mean a private alley and which mean a public one.</p><div class="meta-row"><span class="meta-pill">33 County plat scans</span><span class="meta-pill">7 "except the alleys"</span><span class="meta-pill">19 shared by lot owners</span><span class="meta-pill">3 given to the City or public</span></div><p class="pub-date">Posted Dec. 14, 2026 · Updated Dec. 14, 2026</p></div></header>
+<main>
+<div class="ww"><div class="ww-h"><div class="ww-lbl">WHAT</div><div class="pl">The dedication words on Ogden's historic plats, 1888–2002</div></div><ul><li><b>Where:</b> Ogden City. The plats are free to view on the Weber County Recorder's dedication-plat search.</li><li><b>What we pulled:</b> 33 County scans, each linked in the table below.</li><li><b>What the City says:</b> Ogden's alley page calls an alley "used in common by whomsoever shall own any lot" an abutter's alley, jointly owned by the neighbors. It calls an alley dedicated "to Ogden City or to the public" a public alley.</li><li><b>What we found:</b> Most of these plats use the shared wording. Seven say the City took the plat "except the alleys." Three give the alleys to Ogden City or the public.</li></ul></div>
+<div class="plain"><h2>In plain words</h2><p>When land in Ogden was divided into lots in the 1880s and '90s, the owner drew a map, called a plat, and wrote a short paragraph on it saying what the streets and alleys were for. That paragraph still matters. Ogden City's own alley page tells residents to read it to find out whether the alley behind them is private, shared by the neighbors, or public. We read the County's copy of each plat on a list that came in as a tip and wrote down exactly what each one says.</p></div>
+<div class="kid"><h2>Explain it like I'm 10</h2><ul><li>A long time ago, people drew maps of new neighborhoods in Ogden.</li><li>On each map, they wrote who gets to use the streets and the alleys.</li><li>Some maps say the alleys belong to the neighbors next to them. Some say the City didn't want the alleys. A few say the alleys were given to the City or to everyone.</li><li>The City says you can tell which kind of alley you have by reading those old words.</li><li>So we read them.</li></ul></div>
+<div class="short"><h2>The short version</h2><ul><li><b>Shared by lot owners:</b> 19 plats say the alleys are "to be used in common by whomsoever shall own any lot" fronting them. Ogden's alley page calls this an abutter's alley.</li><li><b>"Except the alleys":</b> 7 plats from 1888 and 1889 show the City Council accepting the plat but not the alleys.</li><li><b>Given to Ogden City or the public:</b> Nelson Park (1889), Nob Hill Annex (1889) and South Ogden Plat A (1892). Ogden's alley page says alleys dedicated "to Ogden City or to the public" are public alleys.</li><li><b>Later records:</b> a 1948 Monte Vista petition to alter alleys, and a 2002 Nelson Park plat that draws lot lines to "the center line of the vacated alley."</li><li><b>Not read yet:</b> the Nelson Park amended dedication (Deed Book 3, page 294) and a 1958 Monte Vista alley vacation (Book 534, page 502).</li></ul></div>
+<nav class="toc" aria-label="On this page"><a href="#map-sec">Map</a><a href="#groups">The three kinds of wording</a><a href="#city">What the City says</a><a href="#plats">Every plat we pulled</a><a href="#check">How to check your own alley</a><a href="#views">Three ways to look at it</a><a href="#unknown">What we don't know</a><a href="#questions">Questions to ask</a><a href="#words">Words to know</a><a href="#sources">Sources</a></nav>
+<div class="mermaidbox" role="img" aria-label="Flow chart: read the dedication on your block's plat. If it says alleys used in common by lot owners, Ogden's page calls it an abutter's alley, jointly owned. If it says the City accepted the plat except the alleys, the City did not take the alleys. If it gives the alleys to Ogden City or the public, Ogden's page calls it a public alley."><pre class="mermaid">
+flowchart TD
+  A["Find your block's plat<br/>(County dedication-plat search)"] --> B["Read the dedication<br/>paragraph"]
+  B --> C["'used in common by<br/>whomsoever shall own any lot'"]
+  B --> D["City accepted plat<br/>'except the alleys'"]
+  B --> E["Alleys given<br/>'to Ogden City' or<br/>'to the public'"]
+  C --> F["City page: abutter's alley,<br/>jointly owned by neighbors"]
+  D --> G["City did not take<br/>the alleys"]
+  E --> H["City page: public alley,<br/>City right-of-way"]
+</pre></div>
+
+<section id="map-sec"><h2 class="sh">Map</h2>
+<div id="map" role="img" aria-label="Map of Ogden with markers for 13 plats, colored by the kind of alley wording."></div>
+<div class="legend"><span><i style="background:#b8860b"></i>Given to Ogden City or public</span><span><i style="background:#0E5E63"></i>Shared by lot owners</span><span><i style="background:#5a6475"></i>Other wording</span></div>
+<p class="note">Markers are approximate: each is placed from the streets drawn on the plat, not from a survey. The 1888–89 "except the alleys" plats use Ogden's old street names (for example, Capitol Block lies between "Fourth" and "Fifth" streets), so they are not placed on the map yet.</p></section>
+
+<section id="groups"><h2 class="sh">The three kinds of wording</h2><div class="groups">
+<div class="grp" style="border-color:#1f3a68"><h3>City took the plat "except the alleys"</h3><div class="q">"Approved and (except the alleys) accepted"</div><p>Thompson &amp; Dieter's, July 20, 1888. The same exception appears on Denver Place, Capitol Block, Massa, Maguire's, Linck &amp; Griffin and the amended Highland plat.</p></div>
+<div class="grp" style="border-color:#0E5E63"><h3>Shared by the lot owners</h3><div class="q">"the Alleys to be used in common by whomsoever shall own any lot or part of lot fronting thereon"</div><p>Nob Hill, Sept. 20, 1888, and most plats after it, through University Park in 1892. Madison Square (1913) says "occupants and owners of the adjacent lands."</p></div>
+<div class="grp" style="border-color:#b8860b"><h3>Given to Ogden City or the public</h3><div class="q">"grant and convey unto Ogden City … streets and alleys, to be used for streets and alleys … forever"</div><p>Nelson Park, June 7, 1889. Nob Hill Annex conveys land "for streets and alleyways." South Ogden Plat A dedicates alleys "to the public," with the company keeping utility and rail rights.</p></div>
+</div></section>
+
+<section id="city"><h2 class="sh">What Ogden City says</h2>
+<p>Ogden City's alley guidance page sorts alleys into two kinds:</p>
+<div class="tw"><table><tr><th>Kind</th><th>What the City's page says</th><th>How to spot it on a plat</th></tr>
+<tr><td><b>Abutter's alley</b></td><td>Private. "Jointly owned by abutting property owners." "Not dedicated to public use." The City does not step into private disputes over these alleys.</td><td>"to be used in common by whomsoever shall own any lot"</td></tr>
+<tr><td><b>Public alley</b></td><td>Part of the City's right-of-way, "dedicated to the public through a plat or deed." Closing one takes a Planning Commission hearing and a City Council ordinance.</td><td>Dedicated "to Ogden City or to the public"</td></tr></table></div>
+<p><b>Upkeep:</b> Ogden City Code 12-4-1 puts upkeep of abutter's alleys on the neighboring owners. If an alley was dedicated only for the lots on one side, that side's duty covers the full width.</p>
+<p class="note">Ogden City Code 7-2-12 is titled "Abutter's Alleys." Its full text did not load from the online code library when we checked, so it is not summarized here yet.</p></section>
+
+<section id="plats"><h2 class="sh">Every plat we pulled</h2>
+<p>Each row links to the County's own scan. Dates marked "appears to read" are handwritten and are our best reading.</p>
+<div class="tw"><table><tr><th>Plat</th><th>Wording</th><th>What the County copy says</th><th>Scan</th></tr><tr><td><b>Thompson &amp; Dieter's</b><br><span class="note">1888</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Council approved and accepted the plat "(except the alleys)," July 20, 1888. Alley drawn 16 ft.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-010.tif" target="_blank" rel="noopener">02-010</a></td></tr><tr><td><b>Denver Place</b><br><span class="note">1888</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Council approved "(except the alleys)" and accepted, Aug. 31, 1888.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-011.tif" target="_blank" rel="noopener">02-011</a></td></tr><tr><td><b>Original Highland Addition</b><br><span class="note">1888</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Joseph and Anna Brinker, May 11, 1888: alleys for common use by fronting owners. Filed May 12, 1888. No City certificate seen.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-008.tif" target="_blank" rel="noopener">02-008</a></td></tr><tr><td><b>Nob Hill</b><br><span class="note">1888</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Robinson and Cahoon, Sept. 20, 1888: alleys "used in common by whomsoever shall own any lot." Council accepted Sept. 21, 1888: "Streets not accepted until in condition for public travel."</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-001.tif" target="_blank" rel="noopener">06-001</a></td></tr><tr><td><b>Capitol Block (Block 30, Plat C)</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Council accepted Jan. 15, 1889, "except the alleys." Owners dedicated alleys for common use, appurtenant to the lots. Filed Feb. 7, 1889. No alley width written.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-016.tif" target="_blank" rel="noopener">02-016</a></td></tr><tr><td><b>Amended Highland Addition</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Dedicated Jan. 5, 1889. City Recorder: streets not accepted until in condition for public travel; alleys "not accepted as public alleys."</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-001.tif" target="_blank" rel="noopener">05-001</a></td></tr><tr><td><b>Massa</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Council accepted "(except the alleys)" Feb. 1, 1889. Filed Feb. 18, 1889.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-017.tif" target="_blank" rel="noopener">02-017</a></td></tr><tr><td><b>Maguire's</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Council accepted "(except the Alleys)" Feb. 1, 1889. Filed Feb. 19, 1889. Dedication names only Washington Avenue. Alley drawn 16 ft.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-018.tif" target="_blank" rel="noopener">02-018</a></td></tr><tr><td><b>Linck &amp; Griffin First Addition</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#1f3a68">Except alleys</span></td><td>Council accepted April 5, 1889, "alleys not accepted." Filed April 15, 1889.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-022.tif" target="_blank" rel="noopener">02-022</a></td></tr><tr><td><b>Lake View</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Council accepted April 26, 1889. Alley use appurtenant to fronting lots. Plat Book 2 p. 23.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_02/02-023.tif" target="_blank" rel="noopener">02-023</a></td></tr><tr><td><b>Woodmansee</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Sullivans, May 10, 1889: alleys in common, appurtenant. Council accepted June 7, 1889.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_03/03-015.tif" target="_blank" rel="noopener">03-015</a></td></tr><tr><td><b>Nob Hill Annex</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#b8860b">City / public</span></td><td>Robert Robinson, June 1, 1889, grants and conveys to Ogden City the land "for streets and alleyways." Council accepted June 7, 1889, with no alley exception.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-002.tif" target="_blank" rel="noopener">06-002</a></td></tr><tr><td><b>Nelson Park</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#b8860b">City / public</span></td><td>Owners "grant and convey unto Ogden City" the land shown "as being streets and alleys, to be used for streets and alleys." June 7, 1889. Recorded June 20, 1889. Margin: "See Amended dedication, Deed Book 3, page 294" (not yet read).</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-011.tif" target="_blank" rel="noopener">05-011</a></td></tr><tr><td><b>Prospect Heights</b><br><span class="note">1889</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Nutes: alley use appurtenant. Accepted by R. W. Cross, Probate Judge, July 25, 1889.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_03/03-021.tif" target="_blank" rel="noopener">03-021</a></td></tr><tr><td><b>Emerson Addition</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Mountain View Cemetery Co., Feb. 27, 1890: alleys in common, appurtenant. City Recorder's note appears to read accepted by Council "14th day of Feb. 1890." Filed Feb. 28, 1890.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-028.tif" target="_blank" rel="noopener">05-028</a></td></tr><tr><td><b>Dunn's Addition</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>James and Ellen Dunn (Jan. 3 and March 14, 1890): alleys in common. Note appears to read "accepted Feby 12 1890."</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-035.tif" target="_blank" rel="noopener">05-035</a></td></tr><tr><td><b>Lakeview Terrace</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Albert W. Warren, March 8, 1890: streets conveyed to Ogden City, alleys in common. City Engineer approval March 14, 1890.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-029.tif" target="_blank" rel="noopener">05-029</a></td></tr><tr><td><b>Villa Park</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>William and Emma Stone, March 28, 1890: streets to Ogden City, alleys in common, appurtenant.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-039.tif" target="_blank" rel="noopener">05-039</a></td></tr><tr><td><b>Franklin Place</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Thomas and Blanche Harris, March 28, 1890: streets to Ogden City, alleys in common. Probate Judge R. W. Cross accepted Blocks 11 and 12, outside the 36th Street city limit, April 21, 1890.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-040.tif" target="_blank" rel="noopener">05-040</a></td></tr><tr><td><b>F. T. Sanford's Subdivision</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Council accepted May 2, 1890. Two strips labeled ALLEY.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-042.tif" target="_blank" rel="noopener">05-042</a></td></tr><tr><td><b>South Park</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>John and Isabella Pincock: alleys in common, appurtenant.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-049.tif" target="_blank" rel="noopener">05-049</a></td></tr><tr><td><b>East Park</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Shared-use wording per the register; not re-read line by line.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-058a.tif" target="_blank" rel="noopener">05-058a</a></td></tr><tr><td><b>University Heights</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Streets conveyed to Ogden City; alleys "set apart … to be used in common."</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-061.tif" target="_blank" rel="noopener">05-061</a></td></tr><tr><td><b>Iliff's College Hill</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Streets conveyed to Ogden City; alleys in common, appurtenant to abutting property.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-063.tif" target="_blank" rel="noopener">05-063</a></td></tr><tr><td><b>Central Park Annex</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Joseph and Hannah Metzler, July 26, 1890: alleys in common. Council accepted Aug. 1, 1890.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-004.tif" target="_blank" rel="noopener">06-004</a></td></tr><tr><td><b>Bichsel's Subdivision</b><br><span class="note">1890</span></td><td><span class="tag" style="background:#5a6475">Other</span></td><td>Alleys drawn; Block 23 label appears to read "16 feet wide." The grant for these strips is not on the sheet.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_05/05-027.tif" target="_blank" rel="noopener">05-027</a></td></tr><tr><td><b>South Ogden Plat A</b><br><span class="note">1892</span></td><td><span class="tag" style="background:#b8860b">City / public</span></td><td>South Ogden Land, Building and Improvement Co., June 29, 1892, "dedicates to the public the avenues, streets, alleys, and lanes," keeping for itself rail, gas, water, phone, electric and sewer rights.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-025a.tif" target="_blank" rel="noopener">06-025a</a></td></tr><tr><td><b>University Park</b><br><span class="note">1892</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Alleys in common. "Accepted by the City Council of Ogden City July 5th 1892."</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-026.tif" target="_blank" rel="noopener">06-026</a></td></tr><tr><td><b>Madison Square</b><br><span class="note">1913</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>Alleys "to be used in common by the occupants and owners of the adjacent lands." Board of Commissioners accepted April 7, 1913.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_08/08-011.tif" target="_blank" rel="noopener">08-011</a></td></tr><tr><td><b>Argonne Park</b><br><span class="note">1921</span></td><td><span class="tag" style="background:#0E5E63">Shared</span></td><td>"Parkways" in common, appurtenant to abutting land. Accepted Feb. 1, 1921.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_07/07-046.tif" target="_blank" rel="noopener">07-046</a></td></tr><tr><td><b>Bowers Addition</b><br><span class="note">1925</span></td><td><span class="tag" style="background:#5a6475">Other</span></td><td>Alley drawn; owners only subdivide into lots. No grant of streets or alleys. Accepted Sept. 10, 1925.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_07/07-064.tif" target="_blank" rel="noopener">07-064</a></td></tr><tr><td><b>Monte Vista (amended)</b><br><span class="note">1948</span></td><td><span class="tag" style="background:#5a6475">Other</span></td><td>All owners petitioned to alter the plat and any "street or alley therein sought to be vacated or altered." Accepted July 20, 1948.</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_09/09-064.tif" target="_blank" rel="noopener">09-064</a></td></tr><tr><td><b>Nelson Park, Block 28 amendment</b><br><span class="note">2002</span></td><td><span class="tag" style="background:#5a6475">Other</span></td><td>Amended plat approved by Ogden City in February 2002. Lot lines run to "the center line of the vacated alley."</td><td><a href="https://webercountyutah.gov/mounts/ded_plats/Book_55/55-054.tif" target="_blank" rel="noopener">55-054</a></td></tr></table></div>
+<p class="note">33 plats. A plat called Emerson Park Addition (1889) did not come up by name in the County search, so it is not on this list yet.</p></section>
+
+<section id="check"><h2 class="sh">How to check your own alley</h2><ol>
+<li>Find your subdivision name and plat book and page. It's in your property record on the <a href="https://www.webercountyutah.gov/Recorder_Surveyor/" target="_blank" rel="noopener">Weber County Recorder's site</a>.</li>
+<li>Open the free <a href="https://www.webercountyutah.gov/Recorder_Surveyor/ded_plats.php" target="_blank" rel="noopener">dedication-plat search</a> and search by name or book and page.</li>
+<li>Read the dedication paragraph and any City certificate on the plat. Look for "in common," "except the alleys," "to Ogden City" or "to the public."</li>
+<li>Check for later records, like an amended plat or a vacation, in the margin notes.</li>
+</ol></section>
+
+<section id="views"><h2 class="sh">Three ways to look at it</h2>
+<h3>1. The auditor's view</h3>
+<div class="tw"><table><tr><th>Record</th><th>Located as of Dec. 14?</th></tr>
+<tr><td>County scans of 33 plats</td><td><b style="color:var(--ok)">Found:</b> all linked above</td></tr>
+<tr><td>Ogden City alley guidance</td><td><b style="color:var(--ok)">Found:</b> ogdencity.gov/3143</td></tr>
+<tr><td>Nelson Park amended dedication (Deed Book 3, page 294)</td><td>Not read. It's a deed-book entry, not a plat scan.</td></tr>
+<tr><td>1958 Monte Vista alley vacation (Book 534, page 502)</td><td>Not read</td></tr>
+<tr><td>Ogden City Code 7-2-12, Abutter's Alleys</td><td>Not read; the page did not load</td></tr>
+<tr><td>A City list of which alleys are public</td><td>Not located</td></tr></table></div>
+<h3>2. The collective view: transparency, financial accountability, environmental impact</h3><ul>
+<li><b>Transparency:</b> The plats are free and online, and the City's page tells residents how to read them. That works in the public's favor.</li>
+<li><b>Financial accountability:</b> Who maintains an alley decides who pays for it. On a shared alley, the City's page and code put that cost on the neighbors. On a public alley, it is part of the City's right-of-way.</li>
+<li><b>Open question:</b> We have not located a City list showing which alleys it counts as public.</li></ul>
+<h3>3. The legislative view</h3><ul>
+<li><b>Utah Code 72-1-102(11)</b> defines "highway" to include "any public road, street, alley, lane" laid out for public use or dedicated or abandoned to the public.</li>
+<li><b>Utah Code 72-5-104</b> says a highway is dedicated to public use when it has been used continuously as a public thoroughfare for 10 years. Whether that applies to any one alley turns on the facts of that alley.</li>
+<li><b>City code:</b> 12-4-1 (upkeep) and 7-2-12 (abutter's alleys) are the local rules.</li></ul></section>
+
+<section id="unknown"><h2 class="sh">What we don't know yet</h2><div class="unk"><ul>
+<li>What the Nelson Park amended dedication changed</li>
+<li>What the 1958 Monte Vista vacation covered</li>
+<li>Whether the City keeps a list of public alleys, and whether Nelson Park, Nob Hill Annex and South Ogden Plat A are on it</li>
+<li>The full text of Ogden City Code 7-2-12</li>
+<li>Where Emerson Park Addition (1889) is recorded</li></ul></div></section>
+
+<section id="questions"><h2 class="sh">Questions to ask, and whom to ask</h2><ol class="ask">
+<li><b>Ogden City Engineering or Public Services:</b> Does the City keep a list of public alleys? Are the Nelson Park, Nob Hill Annex and South Ogden Plat A alleys on it?</li>
+<li><b>Ogden City Attorney's Office:</b> How does the City treat a plat that gives the alleys to Ogden City, under its own guidance page?</li>
+<li><b>Weber County Recorder:</b> What does Deed Book 3, page 294 say about Nelson Park?</li>
+<li><b>Ogden City Council:</b> Should the City publish a map of which alleys are public and which are shared?</li></ol></section>
+
+<section id="words"><h2 class="sh">Words to know</h2><div class="flips">
+<button class="flip" aria-expanded="false"><div class="ft">Plat</div><div class="fh">Tap to see</div><div class="fd">A recorded map that divides land into lots, streets and alleys.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Dedication</div><div class="fh">Tap to see</div><div class="fd">The paragraph on a plat where the owner says what the streets and alleys are for and who gets them.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Abutter's alley</div><div class="fh">Tap to see</div><div class="fd">An alley shared by the owners whose lots touch it. Ogden's page calls these private and jointly owned.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Appurtenant</div><div class="fh">Tap to see</div><div class="fd">Attached to the land. The right to use the alley goes with the lot when it is sold.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Vacate</div><div class="fh">Tap to see</div><div class="fd">To officially close a street or alley so it is no longer a street or alley.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Right-of-way</div><div class="fh">Tap to see</div><div class="fd">Land set aside for public travel and utilities, like a street or public alley.</div></button>
+</div></section>
+
+<section class="connect"><h2 class="sh">Where this connects</h2><ul>
+<li><a href="https://weber-county-hive.github.io/HOW-WE-FOUND-IT/ogden-alley-plats-trail.html">How we found it: reading Ogden's alley plats (HW 100.03)</a><span>The step-by-step trail behind this page.</span></li>
+<li><a href="index.html">Ogden City pages</a><span>All Ogden City pages.</span></li>
+</ul></section>
+<section id="records-fund" style="margin:28px 0;padding:22px 24px;border:3px solid #F2B705;border-radius:14px;background:#FFFBEA;color:#0F1F3D"><h2 style="margin:0 0 8px;color:#0E5E63;font-size:1.5em">Help cover records costs</h2><p style="margin:0 0 14px;font-size:1.08em;line-height:1.5">Public records aren't always free. The two deed-book entries on this page need a paid Recorder order. The Hive Records Fund helps pay records fees, copies and other costs behind pages like this one. You pick the amount, and every dollar in and every cost paid is listed publicly. The Weber County Hive is not a nonprofit, so contributions are not tax-deductible.</p><p style="margin:0;display:flex;flex-wrap:wrap;gap:12px"><a href="https://buy.stripe.com/bJecN6evZ5n25W2aqJfQI00" target="_blank" rel="noopener" style="display:inline-block;background:#0E5E63;color:#fff;font-weight:bold;padding:12px 22px;border-radius:10px;text-decoration:none;font-size:1.1em">Give to the Records Fund</a><a href="https://weber-county-hive.github.io/Transparency/hive-records-fund.html" target="_blank" rel="noopener" style="display:inline-block;color:#0E5E63;font-weight:bold;padding:12px 4px;font-size:1.05em">See the public ledger &rarr;</a></p></section>
+<section id="sources" class="sources"><h2 class="sh">Sources</h2><details><summary>Sources — click to open (with links)</summary><ul>
+<li><a href="https://www.webercountyutah.gov/Recorder_Surveyor/ded_plats.php" target="_blank" rel="noopener">Weber County Recorder, Dedication Plats search</a> (all 33 scans pulled Dec. 14, 2026; each is linked in the table)</li>
+<li><a href="https://www.ogdencity.gov/3143" target="_blank" rel="noopener">Ogden City, alley guidance page (abutter's and public alleys)</a> (read Dec. 14, 2026)</li>
+<li><a href="https://codelibrary.amlegal.com/codes/ogdencityut/latest/ogdencity_ut/0-0-0-16060" target="_blank" rel="noopener">Ogden City Code 12-4-1, Property Maintenance Responsibilities; Sidewalks, Park Strips and Abutter's Alleys</a></li>
+<li><a href="https://codelibrary.amlegal.com/codes/ogdencityut/latest/ogdencity_ut/0-0-0-11307" target="_blank" rel="noopener">Ogden City Code Title 7, Chapter 2 (lists 7-2-12, Abutter's Alleys)</a></li>
+<li><a href="https://le.utah.gov/xcode/Title72/C72_1800010118000101.pdf" target="_blank" rel="noopener">Utah Code 72-1-102, Definitions (Title 72, Chapter 1 text)</a></li>
+<li><a href="https://le.utah.gov/xcode/Title72/Chapter5/72-5-S104.html" target="_blank" rel="noopener">Utah Code 72-5-104, Public use constituting dedication -- Scope</a></li>
+</ul></details></section></main>
+<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent · Accountability · Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Ogden City shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
+<script>document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.setAttribute('aria-expanded',f.getAttribute('aria-expanded')==='true'?'false':'true');});});</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>try{var m=L.map('map').setView([41.208,-111.958],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);[["Nelson Park", 41.1986, -111.947, "#b8860b", "05-011"], ["Nob Hill Annex", 41.219, -111.934, "#b8860b", "06-002"], ["Lakeview Terrace", 41.2018, -111.9678, "#0E5E63", "05-029"], ["Dunn's Addition", 41.2111, -111.9772, "#0E5E63", "05-035"], ["Villa Park", 41.2095, -111.958, "#0E5E63", "05-039"], ["Franklin Place", 41.199, -111.9735, "#0E5E63", "05-040"], ["F. T. Sanford's", 41.205, -111.9765, "#0E5E63", "05-042"], ["Central Park Annex", 41.2077, -111.979, "#0E5E63", "06-004"], ["University Park", 41.2111, -111.9415, "#0E5E63", "06-026"], ["Madison Square", 41.2068, -111.9612, "#0E5E63", "08-011"], ["Argonne Park", 41.2131, -111.945, "#0E5E63", "07-046"], ["Bowers Addition", 41.2048, -111.9744, "#5a6475", "07-064"], ["Monte Vista", 41.1968, -111.953, "#5a6475", "09-064"]].forEach(function(p){L.circleMarker([p[1],p[2]],{radius:11,color:'#fff',weight:2,fillColor:p[3],fillOpacity:.95}).addTo(m).bindPopup('<b>'+p[0]+'</b><br>Plat '+p[4]+'<br>Approximate location');});}catch(e){}</script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs"; mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{fontSize:"20px",fontFamily:"Arial",primaryColor:"#eef6f6",primaryBorderColor:"#0E5E63",primaryTextColor:"#0F1F3D",lineColor:"#0E5E63"},flowchart:{useMaxWidth:true,htmlLabels:true}});</script>
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
