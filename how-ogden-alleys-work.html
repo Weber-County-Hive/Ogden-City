@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>How Ogden's alleys work: the laws, the rules and three real cases | Ogden City | Utah Hive Politics</title>
+<meta name="description" content="Who owns an Ogden alley, who has to take care of it, who can put poles in it, and what changes when one is closed or vacated. The state laws, the City rules and three real cases, from public records.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0E5E63;--teal-deep:#0A4549;--teal-soft:#d5ebeb;--gold:#F2B705;--gold-bg:#fff6d6;--ink:#0F1F3D;--ink-soft:#3d4a63;--page:#ffffff;--box:#eef6f6;--rule:#bfd9d9;--ok:#1d6b3a;--no:#9b1c1c;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:112.5%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;line-height:1.6;overflow-wrap:break-word}
+a{color:var(--teal)}
+img{max-width:100%}
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;letter-spacing:.02em;display:block;margin-top:2px}
+.hb-line-top{display:block;font-family:Georgia,serif;color:#e8d9b5;font-size:13px;margin-top:4px}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px}
+.hb-foot .hb-name{font-size:14px}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none}
+.hb-btn2{background:transparent;color:#d4af37}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+@media(max-width:600px){.hb-bar{padding:8px 16px}.hb-bar img{width:38px;height:38px}.hb-name{font-size:13px}.hb-sub{font-size:11.5px}}
+.oc-top{background:var(--teal-deep);color:#cfe6e6;font:600 13px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.oc-top .in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.oc-top a{color:#fff;text-decoration:none}
+.case-header{background:var(--teal);color:#fff;padding:34px 20px 30px;border-bottom:6px solid var(--gold)}
+.case-wrap{max-width:960px;margin:0 auto}
+.case-eyebrow{font:700 13px Arial,sans-serif;letter-spacing:.14em;color:var(--gold);margin:0 0 10px}
+.case-title{font-size:2.1rem;line-height:1.15;margin:0 0 14px}
+.case-title em{font-style:normal;color:var(--gold)}
+.case-sub{font-size:1.08rem;margin:0 0 16px;color:#e6f2f2;max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.meta-pill{font:600 14px Arial,sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px}
+.pub-date{font:600 14px Arial,sans-serif;color:#cfe6e6;margin:0}
+main{max-width:960px;margin:0 auto;padding:26px 20px 10px}
+section{margin:0 0 38px}
+h2.sh{font-size:1.55rem;margin:0 0 16px;border-bottom:3px solid var(--teal);padding-bottom:8px;color:var(--teal-deep)}
+h3{font-size:1.2rem;color:var(--teal-deep);margin:22px 0 8px}
+.ww{border:3px solid var(--teal);border-radius:10px;overflow:hidden;margin:0 0 28px}
+.ww-h{background:var(--teal);color:#fff;padding:12px 18px}
+.ww-lbl{font:700 12.5px Arial,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.ww-h .pl{font-size:1.15rem;font-weight:700;margin-top:2px}
+.ww ul{list-style:none;margin:0;padding:6px 18px 12px}
+.ww li{padding:7px 0;border-bottom:1px solid #e1eeee}
+.ww li:last-child{border-bottom:0}
+.ww li b{color:var(--teal-deep)}
+.plain{background:var(--gold-bg);border:2px dashed #c99700;padding:16px 20px;margin:0 0 28px}
+.plain h2{font-size:1.25rem;margin:0 0 8px;color:var(--ink)}
+.short{background:var(--box);border:1px solid var(--rule);border-left:7px solid var(--gold);padding:18px 22px;margin:0 0 28px}
+.short h2{font-size:1.25rem;margin:0 0 10px;color:var(--teal-deep)}
+.short ul{margin:0;padding-left:22px}.short li{margin-bottom:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.toc a{font:15px Arial,sans-serif;padding:8px 13px;border:1px solid var(--rule);background:var(--box);color:var(--ink);text-decoration:none;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 18px}
+.stat{background:var(--teal);color:#fff;padding:16px;border-radius:8px;text-align:center}
+.stat b{display:block;font:700 1.9rem Arial,sans-serif;color:var(--gold)}
+.stat span{font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:1rem;margin:10px 0 6px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff;font:700 14px Arial,sans-serif;letter-spacing:.04em}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--teal)}
+.tw{overflow-x:auto}
+.note{font:14px Arial,sans-serif;color:var(--ink-soft)}
+.quote{border-left:6px solid var(--gold);background:var(--box);padding:12px 16px;margin:12px 0}
+.quote b{display:block;color:var(--teal-deep);font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:4px}
+.mermaidbox{background:#fff;border:2px solid var(--rule);border-radius:6px;padding:12px;margin:14px 0}
+pre.mermaid{margin:0;font-size:20px;text-align:center}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.slides figure{margin:0;background:var(--box);border:1px solid var(--rule);padding:8px}
+.slides figcaption{font:14px Arial,sans-serif;color:var(--ink-soft);margin-top:6px}
+#map{height:380px;border:2px solid var(--teal);border-radius:6px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.person{border:1px solid var(--rule);border-top:6px solid var(--teal);padding:12px 14px;background:#fff}
+.person b{display:block;font-size:1.05rem}
+.person span{display:block;font:13px Arial,sans-serif;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin:2px 0 6px}
+.ask li{margin-bottom:10px}
+.ask b{color:var(--teal-deep)}
+.unk{background:#fff;border:2px solid var(--rule);padding:14px 18px}
+.unk li{margin-bottom:8px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.flip{text-align:left;background:var(--box);border:1px solid var(--rule);border-top:5px solid var(--teal);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);min-height:96px}
+.flip .ft{font-weight:bold;font-size:1.05rem}
+.flip .fh{font:13px Arial,sans-serif;color:var(--ink-soft);margin-top:6px}
+.flip .fd{display:none;margin-top:8px;font-size:.98rem}
+.flip[aria-expanded="true"] .fd{display:block}
+.flip[aria-expanded="true"] .fh{display:none}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--teal)}
+.tl li{padding:8px 0 8px 18px;position:relative}
+.tl li:before{content:"";position:absolute;left:-10px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--teal)}
+.tl b{display:block;color:var(--teal-deep);font-family:Arial,sans-serif}
+.tl li.og:before{background:var(--teal)}
+.counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.counter div{background:var(--teal);color:#fff;padding:14px;text-align:center;border-radius:6px}
+.counter .n{font:700 1.8rem Arial,sans-serif;color:var(--gold)}
+.counter .l{font-size:.88rem}
+.connect ul{list-style:none;margin:0;padding:0}
+.connect li{border:1px solid var(--rule);border-left:6px solid var(--gold);padding:10px 14px;margin:0 0 10px}
+.connect li a{font-weight:700}
+.connect li span{display:block;color:var(--ink-soft);font-size:.95rem}
+.sources details{border:1px solid var(--rule);background:var(--box);padding:12px 16px}
+.sources summary{cursor:pointer;font:700 16px Arial,sans-serif;color:var(--teal-deep)}
+.sources li{margin:8px 0;font-size:.98rem}
+.bars{margin:12px 0}
+.bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-family:Arial,sans-serif;font-size:15px}
+.bar .t{background:#e6efef;height:26px;border-radius:4px;overflow:hidden}
+.bar .f{background:var(--teal);height:100%}
+.bar .f.g{background:var(--gold)}
+.bar .v{text-align:right;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cards a{display:block;background:var(--box);border:1px solid var(--rule);border-top:6px solid var(--teal);padding:16px 18px;text-decoration:none;color:var(--ink);border-radius:4px}
+.cards a b{display:block;font-size:1.15rem;color:var(--teal-deep);margin-bottom:6px}
+.cards a span{display:block;font-size:.97rem;color:var(--ink-soft)}
+.cards a i{display:block;font:13px Arial,sans-serif;color:var(--teal);margin-top:8px;font-style:normal}
+@media(max-width:600px){html{font-size:106%}.case-title{font-size:1.6rem}.bar{grid-template-columns:70px 1fr 96px;font-size:13.5px}th,td{padding:7px 6px;font-size:.92rem}pre.mermaid{font-size:16px}}
+</style>
+<style>.tag{display:inline-block;color:#fff;font:700 13px Arial,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0 18px}.grp{border:3px solid var(--rule);border-radius:10px;padding:14px 16px;background:#fff}.grp h3{margin:0 0 6px}.grp .q{background:var(--box);padding:8px 10px;font-style:italic;margin:8px 0}.legend{display:flex;flex-wrap:wrap;gap:14px;font:15px Arial,sans-serif;margin:8px 0}.legend span i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}.kid{background:#EAF6F6;border:3px solid #0E5E63;border-radius:14px;padding:16px 22px;margin:0 0 28px}.kid h2{margin:0 0 8px;color:#0E5E63;font-size:1.3rem}.kid ul{margin:0;padding-left:22px}.kid li{margin:0 0 8px;font-size:1.12rem;line-height:1.5}.unk{background:var(--box);border-left:6px solid var(--teal);padding:10px 18px}ol.ask li{margin-bottom:10px}</style>
+</head>
+<body>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="uhp-badge.png" alt="Utah Hive Politics logo"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="oc-top"><div class="in"><span><a href="index.html">← All Ogden City pages</a> &nbsp;·&nbsp; <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library ↗</a></span><span>Ogden City · Records</span></div></div>
+<header class="case-header"><div class="case-wrap"><p class="case-eyebrow">CASE FILE · OGDEN'S HISTORIC ALLEYS · OC 014</p><h1 class="case-title">How Ogden's alleys work: <em>the laws, the rules and three real cases</em></h1><p class="case-sub">Who owns the alley behind your house? Who has to take care of it? Who can put poles in it? What changes when it is closed or vacated? Here are the state laws, the City rules and three real situations, all from public records.</p><div class="meta-row"><span class="meta-pill">7 laws and rules</span><span class="meta-pill">3 real cases</span><span class="meta-pill">Closed vs. vacated</span></div><p class="pub-date">Posted Dec. 18, 2026 · Updated Dec. 18, 2026</p></div></header>
+<main>
+<div class="ww"><div class="ww-h"><div class="ww-lbl">WHAT</div><div class="pl">The rules that decide who owns, uses and takes care of an Ogden alley</div></div><ul><li><b>Where:</b> Ogden City, mostly the older blocks platted in the 1880s and '90s.</li><li><b>What decides it:</b> the words written on each block's original plat, then what the City accepted, then whether the alley was ever vacated.</li><li><b>What we read:</b> County plat scans, Ogden City Code, Utah Code, Ogden's monthly permit reports, and letters and papers that came in as tips.</li><li><b>Three cases:</b> a utility using a shared alley, a fight over access and cleanup, and the cost of upkeep. We don't name the people.</li></ul></div>
+<div class="plain"><h2>In plain words</h2><p>Many Ogden alleys were never given to the City. The people who first drew the neighborhood maps wrote that the alleys were for the lot owners to share. Ogden calls these "abutter's alleys." The City says the neighbors own them and have to take care of them. But other rules treat alleys as public ways, and a power company has told at least one owner his alley belongs to the City. So the answer to "whose alley is this?" can change depending on who you ask. This page lays out each rule so you can check your own alley.</p></div>
+<div class="kid"><h2>Explain it like I'm 10</h2><ul><li>Long ago, people drew maps of new neighborhoods and wrote who could use the alleys.</li><li>On many maps, the alleys were for the neighbors to share, not for the City.</li><li>The City says those neighbors have to keep the alley clean.</li><li>A power company put poles in some of these alleys a long time ago.</li><li>Now people are asking who gets to decide what goes in the alley, and who pays to take care of it.</li></ul></div>
+<div class="short"><h2>The short version</h2><ul><li><b>The plat decides first.</b> Ogden City Code 7-2-12 says an abutter's alley is one set aside for the neighbors but never given to the City.</li><li><b>The City says it doesn't own or maintain abutter's alleys.</b> Its alley page says they are jointly owned by the neighbors, not dedicated to public use and not maintained by Ogden City.</li><li><b>But City records don't all match.</b> Ogden's zoning code defines an alley as "a public thoroughfare less than 26 feet wide," and a City Planning review told one owner to move a fence because the alley "has not been vacated."</li><li><b>Closed is not the same as vacated.</b> Closing stops traffic. Vacating ends the street. Under state law, a vacated street's land goes half to each neighbor, and utilities keep their rights.</li><li><b>Utilities:</b> a City franchise lets a utility use City streets, but Ogden's code says a franchise does not give it title to the land.</li></ul></div>
+<nav class="toc"><a href="#check">Check your alley</a><a href="#map-sec">Map</a><a href="#laws">The laws</a><a href="#cases">Three cases</a><a href="#closed">Closed vs. vacated</a><a href="#views">Three views</a><a href="#unknown">What we don't know</a><a href="#ask">Questions to ask</a><a href="#words">Words to know</a><a href="#sources">Sources</a></nav>
+
+<section id="check"><h2 class="sh">Is my alley public or shared?</h2>
+<p>Start with your block's plat. It's free to view on the Weber County Recorder's dedication-plat search.</p>
+<div role="img" aria-label="Flow chart: read your plat's dedication words. Shared by lot owners means an abutter's alley. Accepted except the alleys means the City did not take them. Given to Ogden City or the public means a public alley. Then check whether it was ever vacated."><pre class="mermaid">
+flowchart TD
+  A["Find your block's plat"] --> B["Read the<br/>dedication words"]
+  B --> C["'used in common'<br/>by lot owners"]
+  B --> D["City accepted it<br/>'except the alleys'"]
+  B --> E["Given 'to Ogden City'<br/>or 'to the public'"]
+  C --> F["Abutter's alley:<br/>neighbors own it<br/>and keep it up"]
+  D --> F
+  E --> G["Public alley:<br/>City right-of-way"]
+  G --> H["Ever vacated?"]
+  H -->|Yes| I["Land goes half<br/>to each neighbor"]
+  H -->|No| J["Still a public way"]
+</pre></div>
+<p class="note">One block can have more than one plat. On the Nob Hill block in Case A below, most lots come from an 1888 plat with shared alleys, and six lots come from an 1889 plat that gave its alleys to Ogden City.</p></section>
+
+<section id="map-sec"><h2 class="sh">Map</h2>
+<div id="map" role="img" aria-label="Map of Ogden marking the Nob Hill area of Case A."></div>
+<p class="note">The marker shows the Nob Hill area of Case A, placed approximately. Cases B and C are not mapped.</p></section>
+
+<section id="laws"><h2 class="sh">The laws and rules, one at a time</h2>
+<h3>1. Ogden City Code 7-2-12: abutter's alleys</h3>
+<p>Defines an abutter's alley as one dedicated on a plat for the use of the neighboring properties but never dedicated to the City as a public alley. Each owner keeps up the alley behind their property out to the center line. Adopted by Ord. 97-92, Dec. 16, 1997.</p>
+<h3>2. Ogden City Code 12-4-1: property upkeep</h3>
+<p>Makes owners responsible for keeping up the sidewalks, park strips and abutter's alleys next to their property. Ogden's alley page says the City will act on junk and weeds there, or on a structure that needed a land use permit, but does not step into private disputes between neighbors.</p>
+<h3>3. Ogden City Code 7-15-8: a franchise doesn't give title</h3>
+<p>A City franchise lets a utility use the City's streets. This section says a franchise shall not convey title to the land. If an alley was never the City's, the City's franchise may not reach it.</p>
+<h3>4. Utah Code 54-3-27: public utility easements</h3>
+<p>A public utility easement is an area on a recorded plat or other recorded document set aside for utility lines. The law says such an easement is nonexclusive and may be used by more than one public utility, as long as they don't interfere with each other. The 1888 Nob Hill plat we read shares the alleys among the lot owners. It does not mention utilities.</p>
+<h3>5. Utah Code 72-5-105: streets stay streets until vacated</h3>
+<p>A public street stays a street until it is formally vacated. When it is vacated, ownership goes to the adjoining owners, with half the width to each. The law also says a vacation can't take away a property owner's easements or a public utility's franchise rights.</p>
+<h3>6. Utah Code 10-8-11: obstructions</h3>
+<p>Lets a city remove obstructions and encroachments on its streets and public grounds. That power fits public alleys. It's less clear for abutter's alleys, which the City says it doesn't own.</p>
+<h3>7. Prescriptive easements (court-made rule)</h3>
+<p>Utah courts let someone gain a right to use land after 20 years of open, continuous use without the owner's permission, proven by clear and convincing evidence. Use with the owners' permission doesn't count. Courts in other states have split on whether a power-line easement can also carry fiber or cable lines.</p>
+<h3>Also in play</h3>
+<ul><li><b>Federal pole attachment law, 47 U.S.C. 224:</b> covers poles "owned or controlled by a utility." It's why cable and fiber companies can ask a power company for space on its poles. It doesn't decide who owns the ground under them.</li><li><b>Utah Code 10-1-304:</b> lets cities charge a municipal energy tax of up to 6% on utility bills. That money goes to the City, not to the owners of an abutter's alley.</li><li><b>Utah Code 10-9a-609.5:</b> how owners petition a city to vacate a street, alley or easement.</li><li><b>Ogden City Code 15-13-11.B:</b> requires a fence at least six feet high around a residential pool.</li></ul>
+<div class="tw"><table><thead><tr><th>Rule</th><th>What it does</th><th>Public alley</th><th>Abutter's alley</th></tr></thead><tbody>
+<tr><td>Ogden 7-2-12</td><td>Defines abutter's alley; owners keep it up</td><td>No</td><td>Yes</td></tr>
+<tr><td>Ogden 12-4-1</td><td>Owner upkeep</td><td>Partly</td><td>Yes</td></tr>
+<tr><td>Ogden 7-15-8</td><td>Franchise gives no title</td><td>Yes</td><td>Unclear</td></tr>
+<tr><td>Utah 54-3-27</td><td>Utility easements on plats</td><td>If recorded</td><td>If recorded</td></tr>
+<tr><td>Utah 72-5-105</td><td>Streets last until vacated</td><td>Yes</td><td>Unclear</td></tr>
+<tr><td>Utah 10-8-11</td><td>City removes obstructions</td><td>Yes</td><td>Unclear</td></tr>
+<tr><td>Prescriptive easement</td><td>20 years of use</td><td>Not needed</td><td>Possible</td></tr>
+</tbody></table></div></section>
+
+<section id="cases"><h2 class="sh">Three real cases</h2>
+<p>These came in as tips. We don't name the people. Everything below comes from public records or papers we were given.</p>
+<div class="groups">
+<div class="grp"><h3>Case A: a utility using a shared alley</h3><p><b>Where:</b> a Nob Hill block.</p><p><b>The plat:</b> the 1888 Nob Hill Addition plat says the alleys are</p><div class="q">"to be used in common by whomsoever shall own any lot or part of lot fronting thereon"</div><p>The City Council approved the plat the next day. Its note accepts the streets, not the alleys. Six lots on the same block come from the 1889 Nob Hill Annex plat, which grants its alleys "unto Ogden City ... in trust for the use by the public."</p><p><b>The power company's letter:</b> a Dec. 14, 2026 Rocky Mountain Power right-of-way letter to the owner says the alleys were dedicated to Ogden City for public use, that no vacation was found, that its City franchise covers the lines, and that its poles have been there since about 1967. It also claims prescriptive rights. The only attachments were the plat and one page of the franchise.</p><p><b>Pole requests:</b> the owner was shown a pole-attachment request in the power company's joint-use system. A reference number given to him matches Weber County Recorder entry 2058390, a 2004 highway slope easement in a different part of the county. It may instead be a ticket number in the power company's system. We haven't confirmed which.</p><p><b>A neighbor's lot, from Ogden's monthly permit reports:</b></p><ul><li>LNDU001990-2025, land use, issued April 7, 2025: a fence in the back northwest corner and an existing shed.</li><li>BLDR013047-2025, swimming pool, issued May 14, 2025: a 15-by-34-foot in-ground pool.</li><li>BLDR016617-2026, applied Oct. 2, 2026: City Planning's Oct. 9 review says the fence and rock must come out of the alley because the alley "has not been vacated." The review was not resolved, and the permit lapsed.</li><li>County assessor records list a pool and a 192-square-foot storage building, both built in 2025.</li></ul></div>
+<div class="grp"><h3>Case B: access and cleanup</h3><p><b>Where:</b> a block whose 1889 plat the City Council accepted "except the alleys."</p><p><b>The plat:</b> the alleys are for the lot owners to use in common.</p><p><b>The City's answer:</b> a Dec. 11, 2026 letter from the Ogden City Attorney, provided as a tip, says the City does not own this alley and calls it an abutter's alley. It says the City has not surveyed the alley or examined the deeds, and that who owns the ground depends on those deeds.</p><p><b>The dispute:</b> neighbors disagree over how wide the alley is, who can pass through it and who can clear it. A further written answer from the City was due Dec. 22, 2026.</p><p><b>No utility</b> is involved.</p></div>
+<div class="grp"><h3>Case C: the cost of upkeep</h3><p><b>Where:</b> central Ogden.</p><p><b>The rule:</b> under Ogden City Code 7-2-12, owners keep up the abutter's alley out to the center line. That includes trees and vines nobody living there planted.</p><p><b>What happened:</b> an owner told us the City notified her of that duty when she bought her home. She and the neighbor across the alley later closed their section by signing, notarizing and filing the City's abutter's alley closure form.</p><p><b>Why it matters:</b> older and lower-income owners carry the work and cost. The City's closure form says closing an alley is meant to "discontinue its use as an accessible way of transit to the public," wording that assumes the public had a right to use it.</p></div>
+</div>
+<div class="tw"><table><thead><tr><th></th><th>Case A</th><th>Case B</th><th>Case C</th></tr></thead><tbody>
+<tr><td><b>Plat wording</b></td><td>Shared, 1888; six lots given to the City, 1889</td><td>Shared; accepted "except the alleys," 1889</td><td>Not identified</td></tr>
+<tr><td><b>City's position</b></td><td>Planning: alley "has not been vacated"</td><td>City Attorney: City doesn't own it</td><td>Owners keep it up to the center line</td></tr>
+<tr><td><b>Who disagrees</b></td><td>Power company: City owns it</td><td>Neighbors, over passage and width</td><td>No one</td></tr>
+<tr><td><b>Main problem</b></td><td>Utility use and pole requests</td><td>Access and cleanup</td><td>Upkeep burden</td></tr>
+<tr><td><b>Utility issue</b></td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td><b>Something in the alley</b></td><td>Neighbor's fence and shed</td><td>Disputed passage</td><td>Section closed by owners</td></tr>
+</tbody></table></div></section>
+
+<section id="closed"><h2 class="sh">Closed vs. vacated: who takes care of it?</h2>
+<div role="img" aria-label="Diagram: An abutter's alley is already the neighbors' to keep up. Closing it with the City form stops through traffic but owners still keep it up. A public alley stays the City's until vacated; once vacated, half goes to each neighbor, who then keep it up, and utilities keep their rights."><pre class="mermaid">
+flowchart TD
+  A["Abutter's alley"] --> B["Neighbors keep it up<br/>to the center line"]
+  A --> C["Closed with<br/>City form"]
+  C --> D["No through traffic;<br/>neighbors still<br/>keep it up"]
+  E["Public alley"] --> F["City right-of-way"]
+  E --> G["Vacated by City"]
+  G --> H["Half goes to<br/>each neighbor"]
+  H --> I["Neighbors own and<br/>keep it up; utilities<br/>keep their rights"]
+</pre></div>
+<ul><li><b>Vacating does not make the City take care of it.</b> It's the other way around: the land goes to the neighbors, and so does the upkeep.</li><li><b>Closing</b> an abutter's alley with the City's form stops through use. It doesn't change who owns it.</li><li><b>Utilities</b> keep their existing rights either way.</li></ul></section>
+
+<section id="views"><h2 class="sh">Three ways to look at it</h2><div class="flips">
+<button class="flip" aria-expanded="false"><div class="ft">The neighbors' view</div><div class="fh">Tap to see</div><div class="fd">The plat gave the alley to the lot owners to share. If the City never took it, no one else should decide what goes in it, and anyone who profits from using it should have the owners' consent.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">The City's view</div><div class="fh">Tap to see</div><div class="fd">Its alley page says abutter's alleys are the neighbors' to own and keep up, and it stays out of private disputes. Its zoning code and one Planning review treat alleys as public ways.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">The utility's view</div><div class="fh">Tap to see</div><div class="fd">In Case A, the power company says the alleys were dedicated to the City, its franchise covers its lines, and decades of use give it prescriptive rights.</div></button>
+</div></section>
+
+<section id="unknown"><h2 class="sh">What we don't know yet</h2><div class="unk"><ul>
+<li>Where the line between the 1888 and 1889 Nob Hill plats falls on the Case A alley. A surveyor or title company can say.</li>
+<li>Whether any later recorded document set aside a utility easement in the Case A alley.</li>
+<li>Which company asked to attach to the Case A poles. The request is in the power company's own system.</li>
+<li>What the City's further written answer in Case B says.</li>
+<li>Why the City approved the 2025 fence and shed permit in Case A, then said in 2026 they had to come out of the alley.</li>
+<li>Which plat covers the Case C block.</li>
+</ul></div></section>
+
+<section id="ask"><h2 class="sh">Questions to ask, and whom to ask</h2><ol class="ask">
+<li><b>Ogden City Planning:</b> Is an abutter's alley a public way that has to be vacated, or private land the City doesn't control? Why do the alley page and the zoning code say different things?</li>
+<li><b>Ogden City Recorder:</b> Which franchise ordinance is in force for Rocky Mountain Power, and does it cover alleys the City never accepted?</li>
+<li><b>Rocky Mountain Power's joint-use office:</b> Who applied to attach to the poles in an alley, and what recorded easement covers it?</li>
+<li><b>Utah Division of Public Utilities:</b> How can an owner get a written answer from a utility about its rights in a private alley?</li>
+<li><b>Weber County Recorder:</b> What recorded documents, if any, cover my alley after the original plat?</li>
+</ol></section>
+
+<section id="words"><h2 class="sh">Words to know</h2><div class="flips">
+<button class="flip" aria-expanded="false"><div class="ft">Plat</div><div class="fh">Tap to see</div><div class="fd">The recorded map that divided land into lots, streets and alleys.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Dedication</div><div class="fh">Tap to see</div><div class="fd">The paragraph on a plat saying who the streets and alleys are for.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Abutter's alley</div><div class="fh">Tap to see</div><div class="fd">An alley set aside for the neighbors, never given to the City. Ogden says the neighbors own and keep it up.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Vacate</div><div class="fh">Tap to see</div><div class="fd">To formally end a street or alley. The land then goes half to each neighbor.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Franchise</div><div class="fh">Tap to see</div><div class="fd">A City agreement letting a utility use City streets, usually in return for fees.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Prescriptive easement</div><div class="fh">Tap to see</div><div class="fd">A right to use land earned by 20 years of open use without permission.</div></button>
+<button class="flip" aria-expanded="false"><div class="ft">Pole attachment</div><div class="fh">Tap to see</div><div class="fd">When a cable, phone or fiber company puts its lines on a power company's poles.</div></button>
+</div></section>
+
+<section class="connect"><h2 class="sh">Where this connects</h2><ul>
+<li><a href="ogden-historic-alley-plats.html">Who owns Ogden's old alleys? The plats say different things (OC 013)</a><span>All 33 plats we checked, with links to each County scan.</span></li>
+<li><a href="https://weber-county-hive.github.io/HOW-WE-FOUND-IT/ogden-alley-plats-trail.html">How we found it: reading Ogden's alley plats (HW 100.03)</a><span>The step-by-step trail behind the plat research.</span></li>
+<li><a href="index.html">Ogden City pages</a><span>All Ogden City pages.</span></li>
+</ul></section>
+<section id="records-fund" style="margin:28px 0;padding:22px 24px;border:3px solid #F2B705;border-radius:14px;background:#FFFBEA;color:#0F1F3D"><h2 style="margin:0 0 8px;color:#0E5E63;font-size:1.5em">Help cover records costs</h2><p style="margin:0 0 14px;font-size:1.08em;line-height:1.5">Public records aren't always free. The Hive Records Fund helps pay records fees, copies and other costs behind pages like this one. You pick the amount, and every dollar in and every cost paid is listed publicly. The Weber County Hive is not a nonprofit, so contributions are not tax-deductible.</p><p style="margin:0;display:flex;flex-wrap:wrap;gap:12px"><a href="https://buy.stripe.com/bJecN6evZ5n25W2aqJfQI00" target="_blank" rel="noopener" style="display:inline-block;background:#0E5E63;color:#fff;font-weight:bold;padding:12px 22px;border-radius:10px;text-decoration:none;font-size:1.1em">Give to the Records Fund</a><a href="https://weber-county-hive.github.io/Transparency/hive-records-fund.html" target="_blank" rel="noopener" style="display:inline-block;color:#0E5E63;font-weight:bold;padding:12px 4px;font-size:1.05em">See the public ledger &rarr;</a></p></section>
+<section id="sources" class="sources"><h2 class="sh">Sources</h2><details><summary>Sources — click to open (with links)</summary><ul>
+<li><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-001.tif" target="_blank" rel="noopener">Weber County Recorder, Nob Hill Addition dedication plat, 1888 (Book 6, p. 1)</a> (read on the County scan Dec. 17, 2026)</li>
+<li><a href="https://webercountyutah.gov/mounts/ded_plats/Book_06/06-002.tif" target="_blank" rel="noopener">Weber County Recorder, Nob Hill Annex dedication plat, 1889 (Book 6, p. 2)</a> (read on the County scan Dec. 17, 2026)</li>
+<li><a href="https://webercountyutah.gov/mounts/surveyorimages/Published%20Data/Platmaps/13-124.PDF" target="_blank" rel="noopener">Weber County tax plat, Book 13, p. 124</a></li>
+<li><a href="https://www.webercountyutah.gov/Recorder_Surveyor/ded_plats.php" target="_blank" rel="noopener">Weber County Recorder, dedication-plat search</a></li>
+<li><a href="https://www.ogdencity.gov/3143" target="_blank" rel="noopener">Ogden City, abutter's alley guidance page</a> (and its abutter's alley closure form)</li>
+<li><a href="https://codelibrary.amlegal.com/codes/ogdencityut/latest/ogdencity_ut/0-0-0-11378#JD_7-2-12" target="_blank" rel="noopener">Ogden City Code 7-2-12, Abutter's Alleys</a></li>
+<li><a href="https://codelibrary.amlegal.com/codes/ogdencityut/latest/ogdencity_ut/0-0-0-16060" target="_blank" rel="noopener">Ogden City Code 12-4-1, property maintenance</a></li>
+<li><a href="https://codelibrary.amlegal.com/codes/ogdencityut/latest/overview" target="_blank" rel="noopener">Ogden City Code 7-15-8 (franchises), 15-13-11.B (pool fences) and the zoning definition of "alley"</a></li>
+<li><a href="https://le.utah.gov/xcode/Title54/Chapter3/54-3-S27.html" target="_blank" rel="noopener">Utah Code 54-3-27, Public utility easement</a></li>
+<li><a href="https://le.utah.gov/xcode/Title72/Chapter5/72-5-S105.html" target="_blank" rel="noopener">Utah Code 72-5-105, Highways, streets, or roads once established continue until abandoned</a> (and <a href="https://le.utah.gov/~2024/bills/sbillenr/SB0067.pdf" target="_blank" rel="noopener">2024 S.B. 67 text</a>)</li>
+<li><a href="https://le.utah.gov/xcode/Title10/Chapter8/10-8-S11.html" target="_blank" rel="noopener">Utah Code 10-8-11, streets and obstructions</a> (and <a href="https://le.utah.gov/~2017S1/bills/hbillenr/HB1002.pdf" target="_blank" rel="noopener">2017 H.B. 1002 text</a>)</li>
+<li><a href="https://le.utah.gov/xcode/Title10/Chapter1/10-1-S304.html" target="_blank" rel="noopener">Utah Code 10-1-304, municipal energy tax</a></li>
+<li><a href="https://le.utah.gov/xcode/Title10/Chapter9A/10-9a-S609.5.html" target="_blank" rel="noopener">Utah Code 10-9a-609.5, petition to vacate</a></li>
+<li><a href="https://www.law.cornell.edu/uscode/text/47/224" target="_blank" rel="noopener">47 U.S.C. 224, Pole attachments</a></li>
+<li><a href="https://www.ogdencity.gov/DocumentCenter" target="_blank" rel="noopener">Ogden City monthly building permit reports</a> (April 2025, p. 230; May 2025, p. 75)</li>
+<li>Weber County Recorder entry 2058390, recorded Sept. 24, 2004 (highway slope easement)</li>
+<li>Rocky Mountain Power right-of-way letter, Dec. 14, 2026; Ogden City Permit Corrections Report BLDR016617-2026; Ogden City Attorney letter, Dec. 11, 2026 (all provided as tips)</li>
+</ul></details></section></main>
+<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent · Accountability · Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Ogden City shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
+<script>document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.setAttribute('aria-expanded',f.getAttribute('aria-expanded')==='true'?'false':'true');});});</script>
+<script>document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.setAttribute('aria-expanded',f.getAttribute('aria-expanded')==='true'?'false':'true');});});</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>try{var m=L.map('map').setView([41.2215,-111.945],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.circleMarker([41.2225,-111.9396],{radius:12,color:'#fff',weight:2,fillColor:'#0E5E63',fillOpacity:.95}).addTo(m).bindPopup('<b>Case A</b><br>Nob Hill block (approximate)');}catch(e){}</script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs"; mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{fontSize:"20px",fontFamily:"Arial",primaryColor:"#eef6f6",primaryBorderColor:"#0E5E63",primaryTextColor:"#0F1F3D",lineColor:"#0E5E63"},flowchart:{useMaxWidth:true,htmlLabels:true}});</script>
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
